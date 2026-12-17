@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroScan AI | Medical AI Platform</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+    <div class="brand"><div class="brand-logo">N</div><div><h2>NeuroScan AI</h2><p>Medical AI Platform</p></div></div>
+    <nav class="navigation">
+        <span class="nav-title">WORKSPACE</span>
+        <a href="#home" class="nav-link active">⌂ Dashboard</a>
+        <a href="#roles" class="nav-link">◉ Select Role</a>
+        <a href="#analysis" class="nav-link">▧ MRI Analysis</a>
+        <a href="#results" class="nav-link">◈ AI Results</a>
+        <a href="#performance" class="nav-link">▥ Model Performance</a>
+        <a href="#education" class="nav-link">▤ Learning Hub</a>
+        <a href="#about" class="nav-link">ⓘ About Project</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="online-dot"></span> Platform Interface<small>NeuroScan AI v1.0</small></div>
+</aside>
+
+<main class="main-content">
+<header class="topbar">
+    <div><h3>Medical Image Intelligence</h3><p>AI-powered MRI segmentation and visualization</p></div>
+    <div class="header-right"><span class="research-label">Research Platform</span><div class="avatar">NS</div></div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="eyebrow">WELCOME TO NEUROSCAN AI</span>
+        <h1>Intelligent Brain MRI <span>Analysis Platform</span></h1>
+        <p>Explore AI-powered medical image segmentation, visual explanations and research insights through one integrated platform.</p>
+        <div class="hero-actions"><a href="#roles" class="btn-primary">Explore Platform</a><a href="#about" class="btn-secondary">Learn About AI</a></div>
+    </div>
+    <div class="hero-visual"><div class="scan-symbol">◉</div><span>AI + MEDICAL IMAGING</span></div>
+</section>
+
+<section class="overview-grid">
+    <div class="overview-card"><span class="overview-icon">◈</span><div><p>AI Architecture</p><h3>U-Net</h3><small>Image Segmentation</small></div></div>
+    <div class="overview-card"><span class="overview-icon">▧</span><div><p>Input Resolution</p><h3>256 × 256</h3><small>MRI Processing</small></div></div>
+    <div class="overview-card"><span class="overview-icon">◎</span><div><p>Deep Learning</p><h3>PyTorch</h3><small>Model Framework</small></div></div>
+    <div class="overview-card"><span class="overview-icon">✧</span><div><p>Explainability</p><h3>Saliency</h3><small>Gradient Visualization</small></div></div>
+</section>
+
+<section class="section-block" id="roles">
+    <div class="section-heading"><span class="eyebrow">PERSONALIZED EXPERIENCE</span><h2>Choose Your User Role</h2><p>Select your role to explore relevant platform features.</p></div>
+    <div class="role-grid">
+        <button class="role-card" data-role="doctor"><span class="role-icon">⚕</span><h3>Doctor / Radiologist</h3><p>MRI segmentation, AI visualization, result review and reporting.</p><span class="role-action">Explore Doctor Workspace →</span></button>
+        <button class="role-card" data-role="researcher"><span class="role-icon">⌕</span><h3>Researcher</h3><p>Model evaluation, research insights, dataset and explainability.</p><span class="role-action">Explore Research Workspace →</span></button>
+        <button class="role-card" data-role="patient"><span class="role-icon">♡</span><h3>Patient / General User</h3><p>Simple explanations, image results and report information.</p><span class="role-action">Explore User Workspace →</span></button>
+        <button class="role-card" data-role="student"><span class="role-icon">▤</span><h3>Medical Student</h3><p>Understand MRI segmentation, U-Net and medical AI concepts.</p><span class="role-action">Explore Learning Workspace →</span></button>
+    </div>
+</section>
+
+<section class="section-block role-dashboard" id="roleDashboard" hidden>
+    <div class="section-heading"><span class="eyebrow">YOUR WORKSPACE</span><h2 id="roleTitle">Welcome</h2><p id="roleDescription"></p></div>
+    <div class="role-feature-grid" id="roleFeatures"></div>
+    <button class="btn-secondary" id="changeRole" type="button">Change User Role</button>
+</section>
+
+<section class="section-block" id="analysis">
+    <div class="section-heading"><span class="eyebrow">AI IMAGE PROCESSING</span><h2>MRI Image Analysis</h2><p>Upload a brain MRI image for segmentation and saliency visualization.</p></div>
+    <div class="upload-card">
+        <div class="upload-heading"><div><h3>Upload MRI Image</h3><p>Choose an image from your device.</p></div><span class="file-badge">JPG / PNG</span></div>
+        <form action="/" method="POST" enctype="multipart/form-data" id="uploadForm">
+            <label for="mriFile" class="upload-area" id="uploadArea">
+                <div class="upload-icon">↑</div><h3>Choose an MRI Image</h3><p>Drag and drop or browse files</p><span class="browse-button">Browse Files</span><small>JPG, JPEG, PNG · Maximum 10 MB</small>
+            </label>
+            <input type="file" name="image" id="mriFile" accept=".jpg,.jpeg,.png" required hidden>
+            <div class="preview-container" id="previewContainer">
+                <div class="preview-heading"><h3>Selected MRI Image</h3><button type="button" id="removeImage" class="remove-button">Remove</button></div>
+                <img id="imagePreview" src="" alt="MRI preview"><p id="fileName"></p>
+            </div>
+            <button type="submit" class="btn-primary analyze-button" id="analyzeButton">Analyze MRI Image</button>
+        </form>
+    </div>
+</section>
+
+<section class="section-block" id="results">
+    <div class="section-heading"><span class="eyebrow">AI OUTPUT</span><h2>MRI Analysis Results</h2><p>Review original image, segmentation and AI saliency visualization.</p></div>
+    {% if message %}<div class="result-note">{{ message }}</div>{% endif %}
+    {% if original_image and result_image %}
+    <div class="results-grid">
+        <div class="result-card"><img src="{{ original_image }}" alt="Original MRI"><h3>Original MRI</h3><p>Uploaded grayscale image.</p></div>
+        <div class="result-card"><img src="{{ result_image }}" alt="Segmentation overlay"><h3>Segmentation Overlay</h3><p>Red region represents the model's predicted segmentation.</p></div>
+        {% if heatmap_image %}<div class="result-card"><img src="{{ heatmap_image }}" alt="Saliency heatmap"><h3>Explainable AI Heatmap</h3><p>Gradient-based input sensitivity visualization.</p></div>{% endif %}
+    </div>
+    <div class="medical-note"><strong>Important:</strong> Research visualization only. It is not a medical diagnosis. Clinical interpretation must be performed by a qualified medical professional.</div>
+    {% else %}
+    <div class="empty-results"><h3>No Analysis Results Yet</h3><p>Upload an MRI image to view the AI outputs.</p></div>
+    {% endif %}
+</section>
+
+<section class="section-block" id="performance">
+    <div class="section-heading"><span class="eyebrow">MODEL EVALUATION</span><h2>Model Performance</h2><p>Evaluation metrics should be populated from actual held-out test results.</p></div>
+    <div class="performance-grid">
+        <div class="performance-card"><h3>Dice Score</h3><p>Measures overlap between predicted and reference masks.</p></div>
+        <div class="performance-card"><h3>IoU</h3><p>Measures intersection over union of segmentation regions.</p></div>
+        <div class="performance-card"><h3>Sensitivity</h3><p>Measures the proportion of positive pixels correctly detected.</p></div>
+        <div class="performance-card"><h3>Specificity</h3><p>Measures the proportion of negative pixels correctly identified.</p></div>
+    </div>
+    <p class="metric-note">Metrics are not displayed as numerical scores until validated test results are available.</p>
+</section>
+
+<section class="section-block" id="education">
+    <div class="section-heading"><span class="eyebrow">KNOWLEDGE CENTER</span><h2>Learning Hub</h2><p>Learn the concepts behind medical image segmentation.</p></div>
+    <div class="learning-grid">
+        <article class="learning-card"><h3>What is MRI?</h3><p>Magnetic Resonance Imaging produces detailed images of internal body structures using magnetic fields and radio waves.</p></article>
+        <article class="learning-card"><h3>What is U-Net?</h3><p>U-Net is a convolutional neural network architecture designed for image segmentation.</p></article>
+        <article class="learning-card"><h3>What is Explainable AI?</h3><p>Explainability methods help inspect how changes in input data relate to a model's output.</p></article>
+        <article class="learning-card"><h3>Segmentation</h3><p>Image segmentation assigns a label to each pixel to identify regions of interest.</p></article>
+    </div>
+</section>
+
+<section class="section-block" id="about">
+    <div class="section-heading"><span class="eyebrow">ABOUT THE PLATFORM</span><h2>About NeuroScan AI</h2><p>Research-oriented medical image segmentation and visualization.</p></div>
+    <div class="about-panel">
+        <h3>Project Objective</h3>
+        <p>NeuroScan AI explores deep learning-based brain MRI segmentation and gradient-based saliency visualization. It provides a shared interface for medical professionals, researchers, students and general users to explore AI outputs responsibly.</p>
+        <h3>Technology Stack</h3>
+        <div class="technology-list"><span>Python</span><span>Flask</span><span>PyTorch</span><span>U-Net</span><span>OpenCV</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <h3>Research Disclaimer</h3>
+        <p>This prototype is intended for educational and research use. It is not clinically validated and must not be used for diagnosis, treatment decisions or emergency care.</p>
+    </div>
+</section>
+
+<footer class="footer"><div><h3>NeuroScan AI</h3><p>Medical Image Segmentation & Research Platform</p></div><p>Final Year B.Tech CSE Project · 2026</p></footer>
+</main>
+</div>
+</body>
+</html>

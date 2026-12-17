@@ -1,0 +1,265 @@
+
+.ai-analysis-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 35px;
+}
+
+.ai-analysis-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.ai-analysis-kicker {
+  color: #7963bd;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.ai-analysis-heading h1 {
+  color: #20243a;
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+.ai-analysis-heading p {
+  color: #777d90;
+  font-size: 14px;
+  margin: 0;
+}
+
+.ai-analysis-heading-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 16px;
+  background: #f0edfa;
+  color: #7963bd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-analysis-status {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px 20px;
+  margin-bottom: 25px;
+  border: 1px solid #e5e2ef;
+  background: #faf9fd;
+  border-radius: 13px;
+  color: #7963bd;
+}
+
+.ai-analysis-status div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ai-analysis-status strong {
+  color: #30344a;
+  font-size: 14px;
+}
+
+.ai-analysis-status span {
+  color: #85899a;
+  font-size: 12px;
+}
+
+.ai-analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.ai-output-card {
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e9eaf0;
+  border-radius: 15px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ai-output-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(35, 39, 65, 0.07);
+}
+
+.ai-output-image {
+  width: 100%;
+  height: 300px;
+  background: #f1f2f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.ai-output-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ai-output-info {
+  padding: 17px 19px;
+}
+
+.ai-output-info h3 {
+  color: #292d42;
+  font-size: 15px;
+  margin: 0 0 7px;
+}
+
+.ai-output-info p {
+  color: #85899a;
+  font-size: 12px;
+  margin: 0;
+}
+
+.ai-output-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #9296a5;
+  font-size: 13px;
+}
+
+.ai-analysis-details {
+  margin-top: 27px;
+  padding: 23px;
+  background: #ffffff;
+  border: 1px solid #e9eaf0;
+  border-radius: 15px;
+}
+
+.ai-analysis-details h2 {
+  color: #292d42;
+  font-size: 18px;
+  margin: 0 0 20px;
+}
+
+.ai-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ai-detail-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 15px;
+  background: #f8f8fb;
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.ai-detail-grid span {
+  color: #85899a;
+  font-size: 12px;
+}
+
+.ai-detail-grid strong {
+  color: #39334f;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.ai-analysis-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 17px;
+  border: 1px solid #eee8d8;
+  border-radius: 12px;
+  background: #fffdf7;
+  color: #9a7834;
+}
+
+.ai-analysis-disclaimer svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ai-analysis-disclaimer p {
+  margin: 0;
+  color: #786b50;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ai-analysis-empty {
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px dashed #dedee9;
+  border-radius: 16px;
+}
+
+.ai-analysis-empty-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: #f0edfa;
+  color: #7963bd;
+  margin-bottom: 17px;
+}
+
+.ai-analysis-empty h2 {
+  color: #30344a;
+  font-size: 19px;
+  margin: 0 0 9px;
+}
+
+.ai-analysis-empty p {
+  max-width: 400px;
+  color: #85899a;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .ai-analysis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ai-output-image {
+    height: 260px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ai-analysis-heading h1 {
+    font-size: 24px;
+  }
+
+  .ai-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-analysis-details {
+    padding: 16px;
+  }
+}

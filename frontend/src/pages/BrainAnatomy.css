@@ -1,0 +1,395 @@
+
+.brain-anatomy-page {
+  padding: 28px;
+  color: #263247;
+}
+
+.brain-page-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.brain-heading-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #f0edff;
+  color: #7656cf;
+}
+
+.brain-page-heading h1 {
+  margin: 0 0 5px;
+  font-size: 25px;
+}
+
+.brain-page-heading p {
+  margin: 0;
+  color: #788397;
+  font-size: 14px;
+}
+
+.brain-explorer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  gap: 20px;
+}
+
+.brain-viewer-card,
+.brain-details-card,
+.brain-mri-section {
+  background: #fff;
+  border: 1px solid #e9eaf1;
+  border-radius: 16px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.brain-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.brain-card-heading h2,
+.brain-details-card > h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 17px;
+}
+
+.brain-reset-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 1px solid #e5e1f5;
+  border-radius: 9px;
+  background: #faf9ff;
+  color: #7054c8;
+  cursor: pointer;
+}
+
+.brain-canvas {
+  position: relative;
+  height: 440px;
+  margin-top: 15px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: radial-gradient(circle, #fff 20%, #f2f3fa 100%);
+}
+
+.brain-canvas canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.brain-canvas-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #7656cf;
+  font-size: 13px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.brain-rotate-hint {
+  text-align: center;
+  color: #81899a;
+  font-size: 12px;
+  margin: 12px 0 0;
+}
+
+.brain-details-card h2 {
+  color: #263247;
+}
+
+.brain-parts-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.brain-part-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 10px;
+  text-align: left;
+  background: #f8f9fc;
+  border: 1px solid #eceef4;
+  border-radius: 9px;
+  color: #465268;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.2s;
+}
+
+.brain-part-button:hover,
+.brain-part-button.active {
+  background: #f0edff;
+  color: #6d4cc4;
+  border-color: #cfc3f4;
+}
+
+.brain-part-description {
+  margin-top: 20px;
+  padding: 17px;
+  border-radius: 12px;
+  background: #faf9ff;
+  border: 1px solid #eeeafa;
+}
+
+.brain-detail-label {
+  color: #8a7bb3;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.brain-part-description h3 {
+  margin: 9px 0;
+  font-size: 18px;
+  color: #6246b0;
+}
+
+.brain-part-description p {
+  color: #657187;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.brain-voice-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.brain-listen-button,
+.brain-stop-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.brain-listen-button {
+  background: #7656cf;
+  color: white;
+}
+
+.brain-stop-button {
+  background: #fff0f0;
+  color: #c44b4b;
+}
+
+.brain-stop-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Latest MRI results */
+
+.brain-mri-section {
+  margin-top: 22px;
+}
+
+.brain-mri-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #7656cf;
+  margin-bottom: 20px;
+}
+
+.brain-mri-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #263247;
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+
+.brain-mri-heading p {
+  color: #788397;
+  font-size: 13px;
+  margin: 0;
+}
+
+.brain-mri-image-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.brain-mri-image-card {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #e9eaf1;
+  border-radius: 12px;
+  background: #fafbfe;
+}
+
+.brain-mri-image-card h3 {
+  font-size: 14px;
+  color: #39465c;
+  margin: 0 0 12px;
+}
+
+.brain-mri-image-card img {
+  width: 100%;
+  height: 250px;
+  display: block;
+  object-fit: contain;
+  background: #f0f1f5;
+  border-radius: 9px;
+}
+
+.brain-image-error {
+  display: none;
+  min-height: 100px;
+  align-items: center;
+  justify-content: center;
+  color: #b34b4b;
+  font-size: 13px;
+}
+
+.brain-image-error.visible {
+  display: flex;
+}
+
+.brain-foreground-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 17px;
+  padding: 15px;
+  border: 1px solid #e9e5f7;
+  border-radius: 11px;
+  background: #faf9ff;
+  color: #7656cf;
+}
+
+.brain-foreground-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.brain-foreground-card span {
+  color: #68748a;
+  font-size: 12px;
+}
+
+.brain-foreground-card strong {
+  color: #6246b0;
+  font-size: 21px;
+}
+
+.brain-no-analysis {
+  padding: 35px 15px;
+  text-align: center;
+  border: 1px dashed #d9d6e8;
+  border-radius: 12px;
+  background: #fafbfe;
+  color: #8a7bb3;
+}
+
+.brain-no-analysis h3 {
+  color: #39465c;
+  font-size: 16px;
+  margin: 12px 0 7px;
+}
+
+.brain-no-analysis p {
+  color: #788397;
+  font-size: 13px;
+  margin: 0;
+}
+
+.brain-educational-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid #e8e6f5;
+  background: #faf9ff;
+  border-radius: 12px;
+  color: #6b6387;
+}
+
+.brain-educational-note p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .brain-explorer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brain-canvas {
+    height: 350px;
+  }
+}
+
+@media (max-width: 600px) {
+  .brain-anatomy-page {
+    padding: 15px;
+  }
+
+  .brain-parts-list {
+    grid-template-columns: 1fr;
+  }
+
+  .brain-mri-image-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brain-mri-image-card img {
+    height: 220px;
+  }
+
+  .brain-page-heading h1 {
+    font-size: 20px;
+  }
+}
+
+.brain-canvas {
+  touch-action: none;
+  cursor: grab;
+}
+
+.brain-canvas:active {
+  cursor: grabbing;
+}
+
+.brain-canvas canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: relative;
+  z-index: 2;
+  touch-action: none;
+  outline: none;
+}
